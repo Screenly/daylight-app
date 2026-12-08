@@ -2,6 +2,7 @@ import './style.css'
 import '@screenly/edge-apps/components'
 import {
   setupErrorHandling,
+  setupSentry,
   setupTheme,
   signalReady,
 } from '@screenly/edge-apps'
@@ -88,6 +89,7 @@ function scheduleMinuteTicks(place: Place): void {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
+  setupSentry('daylight-app')
   setupErrorHandling()
   setupTheme()
 
